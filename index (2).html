@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shop stylish clothing for every occasion. Order easily through WhatsApp.">
+<title>Thread & Style | Online Clothing Store</title>
+<style>
+:root{--ink:#171717;--muted:#777;--cream:#f7f5f0;--accent:#b68b5d;--white:#fff;--line:#e9e5de}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.topbar{background:#171717;color:#fff;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:1px}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:10}
+.logo{font-family:Georgia,serif;font-size:25px;font-weight:bold;letter-spacing:1px}.logo span{color:var(--accent)}
+nav{display:flex;gap:27px;font-size:13px;text-transform:uppercase;letter-spacing:1px}nav a:hover{color:var(--accent)}
+.header-actions{display:flex;gap:18px;align-items:center;font-size:13px}.menu-btn{display:none;border:0;background:none;font-size:24px}
+.hero{min-height:520px;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;color:#fff;padding:60px 9%}
+.hero-content{max-width:510px}.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#e6c8a5}.hero h1{font:clamp(42px,6vw,70px)/1.02 Georgia,serif;margin:17px 0}.hero p{font-size:16px;line-height:1.7;color:#eee;max-width:420px}
+.btn{display:inline-block;border:0;background:var(--accent);color:#fff;padding:15px 24px;text-transform:uppercase;letter-spacing:1px;font-size:12px;font-weight:bold;margin-top:15px;transition:.2s}.btn:hover{background:#916b43;transform:translateY(-2px)}
+.section{padding:68px 6%}.section-head{text-align:center;margin-bottom:34px}.section-head small{color:var(--accent);letter-spacing:2px;text-transform:uppercase}.section-head h2{font:38px Georgia,serif;margin:10px 0}.section-head p{color:var(--muted);font-size:14px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.category{height:300px;position:relative;overflow:hidden;background:#eee}.category img{width:100%;height:100%;object-fit:cover;transition:.4s}.category:hover img{transform:scale(1.05)}.category div{position:absolute;bottom:0;left:0;right:0;padding:45px 20px 20px;color:white;background:linear-gradient(transparent,rgba(0,0,0,.65))}.category h3{font:27px Georgia,serif;margin:0 0 6px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:#fff;padding:9px 15px;font-size:12px}.filter.active,.filter:hover{background:var(--ink);color:white;border-color:var(--ink)}.search{border:1px solid var(--line);padding:11px 13px;min-width:210px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:25px 17px}.product-card{min-width:0}.product-image{position:relative;aspect-ratio:3/4;background:#f2f0ec;overflow:hidden}.product-image img{width:100%;height:100%;object-fit:cover;transition:.35s}.product-card:hover img{transform:scale(1.035)}.tag{position:absolute;top:12px;left:12px;background:#fff;padding:6px 9px;font-size:10px;text-transform:uppercase;letter-spacing:1px}.product-info{padding:13px 2px}.product-info h3{font-size:14px;font-weight:500;margin:0 0 8px}.price{font-weight:bold;font-size:14px}.old-price{color:#999;text-decoration:line-through;font-weight:normal;margin-left:7px;font-size:12px}.product-actions{display:flex;gap:8px;margin-top:12px}.product-actions button{flex:1;padding:10px 7px;border:1px solid var(--ink);background:white;font-size:11px;text-transform:uppercase;letter-spacing:.5px}.product-actions button:first-child{background:var(--ink);color:white}.product-actions button:hover{opacity:.8}
+.promo{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;align-items:center}.promo img{width:100%;height:390px;object-fit:cover}.promo-copy{padding:45px 10%}.promo-copy h2{font:40px Georgia,serif;margin:12px 0}.promo-copy p{color:var(--muted);line-height:1.8}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}.benefit{padding:22px}.benefit .symbol{font-size:25px;color:var(--accent)}.benefit h3{font:20px Georgia,serif}.benefit p{font-size:13px;color:var(--muted);line-height:1.6}
+footer{background:#171717;color:#fff;padding:48px 6% 22px}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.footer-grid p,.footer-grid a{color:#bbb;font-size:13px;line-height:1.9}.footer-grid h3{font:22px Georgia,serif}.copyright{border-top:1px solid #383838;margin-top:35px;padding-top:18px;color:#999;font-size:11px;text-align:center}
+.whatsapp-float{position:fixed;right:20px;bottom:20px;background:#20b95a;color:white;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:26px;box-shadow:0 5px 20px #0003;z-index:20}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:30;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modal-box{background:#fff;width:min(480px,100%);padding:25px;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h2{font:27px Georgia,serif}.close{border:0;background:none;font-size:25px}.field{margin:14px 0}.field label{display:block;font-size:12px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);font:14px Arial}.cart-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.cart-total{display:flex;justify-content:space-between;font-weight:bold;padding:18px 0}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}nav{gap:14px}.hero{min-height:460px}.category{height:240px}}
+@media(max-width:600px){header{height:65px;padding:0 5%}.logo{font-size:21px}.menu-btn{display:block}.header-actions{gap:10px}nav{display:none;position:absolute;top:65px;left:0;right:0;background:white;padding:20px 6%;flex-direction:column;border-bottom:1px solid var(--line)}nav.show{display:flex}.hero{min-height:470px;padding:45px 7%;background-position:58% center}.hero p{font-size:14px}.section{padding:48px 5%}.section-head h2{font-size:32px}.categories{gap:9px}.category{height:190px}.category h3{font-size:20px}.category div{padding:35px 10px 12px}.toolbar{align-items:stretch}.search{width:100%}.products{gap:20px 11px}.product-info h3{font-size:13px}.product-actions{flex-direction:column}.product-actions button{padding:10px}.promo{grid-template-columns:1fr}.promo img{height:270px}.promo-copy{padding:35px 7%}.promo-copy h2{font-size:34px}.benefits{grid-template-columns:1fr;gap:0}.footer-grid{grid-template-columns:1fr;gap:15px}.topbar{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="topbar">NEW ARRIVALS • FRESH STYLES • EASY WHATSAPP ORDERING</div>
+<header>
+  <a class="logo" href="#">THREAD <span>&</span> STYLE</a>
+  <button class="menu-btn" onclick="document.querySelector('nav').classList.toggle('show')" aria-label="Open menu">☰</button>
+  <nav><a href="#home">Home</a><a href="#collections">Collections</a><a href="#shop">Shop</a><a href="#contact">Contact</a></nav>
+  <div class="header-actions"><a href="#shop">Shop now</a><a href="#" onclick="openCart();return false">Bag (<span id="cart-count">0</span>)</a></div>
+</header>
+<main>
+<section class="hero" id="home"><div class="hero-content"><div class="eyebrow">Style that speaks</div><h1>Find your<br>everyday look.</h1><p>Discover clothing that brings confidence, comfort and effortless style to every moment.</p><a class="btn" href="#shop">Shop the collection</a></div></section>
+<section class="section" id="collections"><div class="section-head"><small>Explore the edit</small><h2>Shop by collection</h2><p>Looks for every mood, moment and occasion.</p></div>
+<div class="categories">
+<a class="category" href="#shop" onclick="setFilter('Women')"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="Women's fashion"><div><h3>Women's Wear</h3><span>Explore styles →</span></div></a>
+<a class="category" href="#shop" onclick="setFilter('Men')"><img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=700&q=80" alt="Men's fashion"><div><h3>Men's Wear</h3><span>Explore styles →</span></div></a>
+<a class="category" href="#shop" onclick="setFilter('Accessories')"><img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=700&q=80" alt="Fashion accessories"><div><h3>Accessories</h3><span>Explore styles →</span></div></a>
+</div></section>
+<section class="section" id="shop"><div class="section-head"><small>The latest pieces</small><h2>Shop our collection</h2><p>Choose your favourites and order directly on WhatsApp.</p></div>
+<div class="toolbar"><div class="filters"><button class="filter active" onclick="setFilter('All',this)">All</button><button class="filter" onclick="setFilter('Women',this)">Women</button><button class="filter" onclick="setFilter('Men',this)">Men</button><button class="filter" onclick="setFilter('Accessories',this)">Accessories</button></div><input class="search" id="search" placeholder="Search products..." oninput="renderProducts()"></div>
+<div class="products" id="products"></div></section>
+<section class="promo"><img src="https://images.unsplash.com/photo-1539102915862-8f4f1c1f0f1e?auto=format&fit=crop&w=1000&q=80" alt="Fashion collection"><div class="promo-copy"><small class="eyebrow">Your style, your story</small><h2>Wear what makes you feel good.</h2><p>From everyday essentials to statement pieces, find something that feels like you. Browse the collection and let us help you find your next favourite look.</p><a class="btn" href="#shop">Discover more</a></div></section>
+<section class="section"><div class="benefits"><div class="benefit"><div class="symbol">✦</div><h3>Curated styles</h3><p>Handpicked looks to keep your wardrobe fresh.</p></div><div class="benefit"><div class="symbol">◉</div><h3>Easy ordering</h3><p>Place your order directly with us through WhatsApp.</p></div><div class="benefit"><div class="symbol">♡</div><h3>Personal service</h3><p>Chat with us about sizes, colours and availability.</p></div></div></section>
+</main>
+<footer id="contact"><div class="footer-grid"><div><a class="logo" href="#">THREAD <span>&</span> STYLE</a><p>Everyday fashion, made easy. Browse our collection and message us to place your order.</p></div><div><h3>Quick links</h3><p><a href="#home">Home</a><br><a href="#shop">Shop collection</a><br><a href="#collections">Categories</a></p></div><div><h3>Get in touch</h3><p>WhatsApp: 0790522994<br>Kenya<br><a href="https://wa.me/254790522994" target="_blank">Chat with us →</a></p></div></div><div class="copyright">© <span id="year"></span> Thread & Style. All rights reserved.</div></footer>
+<a class="whatsapp-float" href="https://wa.me/254790522994?text=Hello%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" aria-label="Chat on WhatsApp">✆</a>
+<div class="modal" id="cart-modal"><div class="modal-box"><div class="modal-head"><h2>Your shopping bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cart-items"></div><div class="cart-total"><span>Total</span><span id="cart-total">KSh 0</span></div><div class="field"><label for="customer-name">Your name</label><input id="customer-name" placeholder="Enter your name"></div><div class="field"><label for="customer-location">Delivery location</label><input id="customer-location" placeholder="Town / area"></div><div class="field"><label for="customer-notes">Additional details (optional)</label><textarea id="customer-notes" rows="2" placeholder="Preferred size, colour, delivery questions..."></textarea></div><button class="btn" style="width:100%" onclick="checkout()">Order via WhatsApp</button></div></div>
+<script>
+const WHATSAPP_NUMBER='254790522994'; // Kenya country code + number
+const products=[
+{id:1,name:'Classic Everyday Shirt',category:'Men',price:1800,tag:'Bestseller',image:'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80'},
+{id:2,name:'Elegant Summer Dress',category:'Women',price:2500,tag:'New',image:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80'},
+{id:3,name:'Casual Denim Jacket',category:'Men',price:3200,tag:'Popular',image:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=80'},
+{id:4,name:'Chic Handbag',category:'Accessories',price:2200,tag:'New',image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80'},
+{id:5,name:'Modern Streetwear Set',category:'Women',price:2800,tag:'Trending',image:'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=700&q=80'},
+{id:6,name:'Minimal Sneakers',category:'Accessories',price:3500,tag:'Popular',image:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80'},
+{id:7,name:'Smart Casual Trousers',category:'Men',price:2100,tag:'',image:'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=80'},
+{id:8,name:'Everyday Women's Top',category:'Women',price:1400,tag:'',image:'https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=80'}
+];
+let activeFilter='All',cart=[];
+const money=n=>'KSh '+n.toLocaleString('en-KE');
+function renderProducts(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const list=products.filter(p=>(activeFilter==='All'||p.category===activeFilter)&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));
+ document.getElementById('products').innerHTML=list.map(p=>`<article class="product-card"><div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="product-info"><h3>${p.name}</h3><div class="price">${money(p.price)}</div><div class="product-actions"><button onclick="addToCart(${p.id})">Add to bag</button><button onclick="quickOrder(${p.id})">Order now</button></div></div></article>`).join('')||'<p>No products found. Try another search.</p>';
+}
+function setFilter(filter,btn){activeFilter=filter;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.textContent===filter));renderProducts();}
+function addToCart(id){const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});updateCart();alert('Added to your bag.');}
+function updateCart(){document.getElementById('cart-count').textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById('cart-items').innerHTML=cart.length?cart.map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="cart-line"><span>${p.name} × ${x.qty}</span><span>${money(p.price*x.qty)} <button onclick="removeItem(${p.id})" aria-label="Remove">×</button></span></div>`}).join(''):'<p>Your bag is empty.</p>';document.getElementById('cart-total').textContent=money(cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0));}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart();}
+function openCart(){updateCart();document.getElementById('cart-modal').classList.add('open')}
+function closeCart(){document.getElementById('cart-modal').classList.remove('open')}
+function quickOrder(id){const p=products.find(x=>x.id===id);const msg=`Hello! I would like to order:\\n${p.name} - ${money(p.price)}\\nPlease confirm available sizes, colours and delivery.`;window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');}
+function checkout(){if(!cart.length){alert('Your shopping bag is empty.');return;}const name=document.getElementById('customer-name').value.trim();const location=document.getElementById('customer-location').value.trim();if(!name||!location){alert('Please enter your name and delivery location.');return;}let lines=cart.map(x=>{const p=products.find(y=>y.id===x.id);return `• ${p.name} x ${x.qty} - ${money(p.price*x.qty)}`}).join('\\n');let total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);let msg=`Hello! I would like to place an order.\\n\\n${lines}\\n\\nTotal: ${money(total)}\\nName: ${name}\\nDelivery location: ${location}\\nAdditional details: ${document.getElementById('customer-notes').value||'None'}\\n\\nPlease confirm availability, delivery fee and payment details.`;window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');}
+document.getElementById('year').textContent=new Date().getFullYear();renderProducts();updateCart();
+</script>
+</body>
+</html>
